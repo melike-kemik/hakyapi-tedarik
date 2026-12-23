@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Bağımlılıkları kur (npm install)",
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Uygulamayı başlat (npm start)",
+      "type": "shell",
+      "command": "npm start",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Ofis sunucusunu başlat (npm run sunucu)",
+      "type": "shell",
+      "command": "node sunucu.js",
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Windows kurulum dosyası üret (npm run dist)",
+      "type": "shell",
+      "command": "npm run dist",
+      "problemMatcher": []
+    }
+  ]
+}

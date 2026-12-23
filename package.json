@@ -1,0 +1,54 @@
+{
+  "name": "hakyapi-tedarik",
+  "productName": "HakYapi Tedarik",
+  "version": "3.4.0",
+  "description": "HakYapı Yangın Söndürme Sistemleri - tedarikçi maliyet ve iskonto karşılaştırma",
+  "main": "main.js",
+  "author": "HakYapı Yangın Söndürme Sistemleri",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "sunucu": "node sunucu.js"
+  },
+  "dependencies": {
+    "xlsx": "0.18.5",
+    "pdfjs-dist": "6.2.108",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sistek.tedarik",
+    "productName": "HakYapi Tedarik",
+    "files": [
+      "main.js",
+      "kur.js",
+      "preload.js",
+      "app/**/*",
+      "node_modules/xlsx/dist/xlsx.full.min.js",
+      "node_modules/pdfjs-dist/build/pdf.min.mjs",
+      "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
+      "node_modules/nodemailer/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "HakYapı Tedarik",
+      "uninstallDisplayName": "HakYapı Tedarik ${version}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "directories": {
+      "buildResources": "build"
+    }
+  }
+}
